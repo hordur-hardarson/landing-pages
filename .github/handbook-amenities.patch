@@ -1,0 +1,36 @@
+diff --git a/s1h1gb/index.html b/s1h1gb/index.html
+--- a/s1h1gb/index.html
++++ b/s1h1gb/index.html
+@@ -880,4 +880,5 @@
+   <div class="sub">
+     <span class="sub-lbl">General</span>
++    <p>There is a dartboard in the house.</p>
+     <ul class="blist">
+       <li>Please remove shoes indoors</li>
+diff --git a/s1h1gb/is/index.html b/s1h1gb/is/index.html
+--- a/s1h1gb/is/index.html
++++ b/s1h1gb/is/index.html
+@@ -897,4 +897,5 @@
+   <div class="sub">
+     <span class="sub-lbl">Almennar upplýsingar</span>
++    <p>Í húsinu er píluaðstaða.</p>
+     <ul class="blist">
+       <li>Vinsamlegast farið úr skónum innandyra</li>
+diff --git a/s1h2gb/index.html b/s1h2gb/index.html
+--- a/s1h2gb/index.html
++++ b/s1h2gb/index.html
+@@ -591,4 +591,5 @@
+   <div class="sub">
+     <span class="sub-lbl">General</span>
++    <p>There is a dartboard in the house.</p>
+     <ul class="blist">
+       <li>Please remove shoes indoors</li>
+diff --git a/s1h2gb/is/index.html b/s1h2gb/is/index.html
+--- a/s1h2gb/is/index.html
++++ b/s1h2gb/is/index.html
+@@ -604,4 +604,5 @@
+   <div class="sub">
+     <span class="sub-lbl">Almennar upplýsingar</span>
++    <p>Í húsinu er píluaðstaða.</p>
+     <ul class="blist">
+       <li>Vinsamlegast farið úr skónum innandyra</li>
