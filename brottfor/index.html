@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="is">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#1F3D59">
+  <meta name="apple-mobile-web-app-title" content="Heimkoma">
+  <meta name="description" content="Gátlisti fyrir eigendur Heimkomu og fjölskyldur þeirra við brottför.">
+  <title>Gátlisti fyrir brottför | Heimkoma</title>
+  <link rel="icon" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preload" as="font" href="assets/sans.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Fara í efni</a>
+  <header>
+    <nav class="wrap" aria-label="Aðalvalmynd">
+      <a class="logo" href="./"><img src="assets/logo.svg" alt="Heimkoma" width="128" height="28"></a>
+      <button id="install" type="button"></button>
+      <div class="languages">
+        <button lang="is" aria-label="ÍS – Íslenska" data-lang="is">ÍS</button>
+        <button lang="en" aria-label="EN – English" data-lang="en">EN</button>
+      </div>
+    </nav>
+  </header>
+  <main class="wrap">
+    <noscript>Kveiktu á JavaScript til að nota gátlistann. Please enable JavaScript to use the checklist.</noscript>
+    <div id="content" tabindex="-1"></div>
+    <section id="feedback" aria-labelledby="feedback-title"></section>
+  </main>
+  <footer><div class="wrap"></div></footer>
+  <dialog aria-labelledby="dialog-title"></dialog>
+</body>
+</html>

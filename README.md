@@ -9,26 +9,27 @@ Static pages hosted at <https://lp.heimkoma.app>.
 | `s1h2gb/` | Akureyri guest handbook — English (primary) | <https://lp.heimkoma.app/s1h2gb/> |
 | s1h2gb/is/ | Akureyri guest handbook — Icelandic | <https://lp.heimkoma.app/s1h2gb/is/> |
 | `thrif/` | Cleaning checklist and inspection | <https://lp.heimkoma.app/thrif/> |
-| `gym/` | Bilingual Heimkoma workout guide | [Live Sites version](https://heimkoma-gym.musterid.chatgpt.site/) — server deployment not configured |
-| `passport/` | — | not currently deployed from this repository |
-| `luxury-villa/` | — | not currently deployed from this repository |
+| `gym/` | Bilingual workout guide | <https://lp.heimkoma.app/gym/> |
+| `passport/` | Travel mailing list | <https://lp.heimkoma.app/passport/> |
+| `luxury-villa/` | Property information | <https://lp.heimkoma.app/luxury-villa/> |
+| `brottfor/` | [Owner departure checklist](docs/brottfor.md) | Planned at `https://lp.heimkoma.app/brottfor/` on first approved merge |
 
 ## Publishing
 
-Commit to `main` and push. That is all — the published folders above update automatically and are
-live in about a minute. Follow a run under the repository's **Actions** tab.
+[Deploy internal pages](.github/workflows/deploy.yml) runs on pushes to `main` except Markdown-only changes. A manual dispatch can publish the selected ref, so never use it for a preview. A pull request alone does not publish to the live server.
 
-To undo a change, revert the commit on `main`; the revert republishes the previous version.
+The workflow applies `.github/handbook-amenities.patch`, discovers **every non-hidden top-level directory with an index.html**, versions service workers, then rsyncs each directory with deletion enabled. It excludes DEPLOY.txt, .DS_Store and README.md. Everything else inside a page directory can become public. Keep tests, integration code and internal material outside these directories. No additional directory list or per-page deploy key is needed.
 
-Only `s1h1gb/`, `s1h2gb/` and `thrif/` are published. The other folders are untouched by the
-deployment, and so are the unrelated pages that share the server directory.
+Check the workflow and the actual page after publication. Revert a bad content change on main to republish the previous content. Removing an entire folder stops updates to it and does not delete its server copy. Arrange separate removal if retiring a page.
+
+## Owner departure
+
+The owner checklist defaults to Icelandic. Direct links, review status, deployment checks and the email draft are in [the handoff](docs/brottfor.md). It works without authentication or a backend. The optional confirmation integration is disabled until the internal team approves and connects it.
 
 ## The guest handbooks
 
 **These are offline-capable apps.** Each has a `sw.js` service worker that caches the page so
-guests can read it without signal. That cache is served in preference to the network, which
-means a guest who has already opened the handbook would otherwise keep seeing the old version
-forever. The deployment stamps the current commit into the cache name on every publish, so
+guests can read it without signal. HTML navigation checks the network first. Cached assets also need to update for returning visitors. The deployment stamps the current commit into the cache name on every publish, so
 updates reach returning guests while offline use keeps working.
 
 Nothing to do by hand — but **if you add an image you want available offline, add it to the
@@ -94,41 +95,8 @@ The form posts to WordPress on heimkoma.app. No third-party form service is invo
 If you change the form, keep every field's `name` attribute as it is — those names are what
 the server reads. Adding a field is fine; renaming one silently drops its value.
 
-The endpoint is shared rather than specific to this page, so a future internal page needs only
-a layout and a `<form>` pointing at the same place — no new backend work.
+The existing staff form still depends on WordPress. Preserve its field names and access controls until the replacement has been verified. Track retirement in [issue #3](https://github.com/hordur-hardarson/landing-pages/issues/3). New owner services must work independently of WordPress.
 
-## GitHub Pages
+## Credentials and deployment signal
 
-**This repository also has GitHub Pages enabled, and it does nothing useful.** Pages builds on
-every push and believes it serves `lp.heimkoma.app`, but that hostname resolves to the
-Heimkoma server, not to GitHub — so nobody ever sees what Pages publishes.
-
-This has caused real confusion: a change pushed to the repository showed as deployed in
-GitHub while visitors kept seeing the older copy from the server. If you see a green
-`pages-build-deployment` run, it is not the one that publishes this site — the run named
-**Deploy internal pages** is.
-
-Turning Pages off for this repository would remove the ambiguity. The `CNAME` file exists only
-for Pages and can go at the same time.
-
-## Credentials
-
-Do not commit FTP details, passwords or private keys.
-
-Each published page has its own deployment key, stored as an encrypted repository secret:
-
-| Page | Secret |
-|---|---|
-| `s1h1gb/` | `LP_S1H1GB_DEPLOY_KEY` |
-| `s1h2gb/` | `LP_S1H2GB_DEPLOY_KEY` |
-| `thrif/` | `LP_THRIF_DEPLOY_KEY` |
-
-Each key is restricted on the server so it can only write into that one page's directory — it
-cannot open a shell, cannot read any other file, and cannot reach the other pages. A new page
-gets its own key rather than reusing an existing one.
-
-If a deploy step fails with `error in libcrypto` and `Permission denied (publickey)`, the
-secret is missing or was pasted with a line broken. Re-add it whole, including the
-`-----BEGIN` and `-----END` lines.
-
-
+Do not commit credentials. The workflow uses the restricted repository secret `LP_DEPLOY_KEY` and pins the host key. It publishes static page directories only. GitHub Pages and CNAME are not evidence that lp.heimkoma.app was updated. Check **Deploy internal pages** and the live URL.
