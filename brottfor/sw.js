@@ -1,10 +1,11 @@
 // Use a separate named cache. Never intercept POSTs, other pages or external links.
-const CACHE = 'hk-brottfor-v1';
+const CACHE = 'hk-brottfor-v2';
 const files = [
   './', 'style.css', 'app.js', 'checklists.js', 'confirmation.js', 'manifest.webmanifest',
   'assets/logo.svg', 'assets/icons.svg', 'assets/icon-192.png', 'assets/icon-512.png',
   'assets/sans.woff2', 'assets/mono.woff2',
   'assets/husafell.webp', 'assets/akureyri.webp', 'assets/reykjavik.webp',
+  'assets/husafell-controls.webp', 'assets/husafell-lid.webp', 'assets/husafell-sauna.webp', 'assets/akureyri-switch.webp',
 ].map(path => new URL(path, self.registration.scope).href);
 
 self.addEventListener('install', event => event.waitUntil((async () => {

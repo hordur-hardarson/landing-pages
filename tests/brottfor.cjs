@@ -7,6 +7,11 @@ const homes = {
   akureyri: ['hafnarstraeti45', /kalda pott|cold plunge/i, /sán|sauna|aðalrofa/i],
   reykjavik: ['laugavegur170', /ruslarenn|rubbish chute/i, /sán|sauna|heita pott|hot tub|grill/i],
 };
+const linen = {
+  husafell: /stjórnbúnaði heita pottsins|hot tub controls/,
+  akureyri: /geymslunni við ruslatunnurnar|storage room near the outdoor bins/,
+  reykjavik: /eftir í geymslunni\.|in the storage room\./,
+};
 const errors = [];
 const wide = async page => assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), page.url());
 async function audit(page) {
@@ -31,6 +36,7 @@ async function test(browser) {
     await wide(page);
     assert.match(await page.locator('[name=robots]').getAttribute('content'), /noindex/);
     assert.equal(await page.locator('html').getAttribute('lang'),'is');
+    assert.equal(await page.innerText('h1'), 'Gátlisti fyrir brottför eigenda');
     await audit(page);
     await page.click('#install');
     assert.match(await page.innerText('dialog'),/Safari/);
@@ -49,11 +55,45 @@ async function test(browser) {
         assert.match(list, required);
         assert.doesNotMatch(list, excluded);
         assert.match(list, /sængurver|duvet cover/);
+        assert.match(list, /mat sem aðrir geta nýtt|food others can use/);
+        assert.match(list, /Síðasta umferðin í uppþvottavélinni|last dishwasher load running/);
+        assert.match(list, /Við eigum þetta saman|We share this home/);
+        assert.doesNotMatch(await page.textContent('.list-body'), /aðalrofa|main power|nýja poka|fresh liners|mundu eftir|check corners/i);
+        const self = mode === 'self';
+        assert.equal(await page.locator('.note').count(), Number(!self));
+        assert.equal(await page.locator('[value="finish.waste"]').count(), Number(self));
+        if (self) {
+          assert.match(list, /Brjóttu saman sængurnar|Fold the duvets/);
+          assert.match(list, /skúraðu eftir þörfum|mop as needed/);
+          assert.match(await page.textContent('#kitchen'), /aðeins að þrífa|Only clean/);
+        } else {
+          assert.match(list, /vel þegið|appreciate it/);
+        }
         assert.equal(await page.locator('html').getAttribute('lang'),lang);
         assert.equal(await page.locator('#bath').count(),Number(mode === 'self'));
         assert.equal(await page.locator('#feedback a').getAttribute('href').then(s=>s.split('?')[0]), 'mailto:' + email + '@heimkoma.app');
         assert.equal(await page.locator('a[href="tel:+3546476000"]').count(),1);
         const boxes = page.locator('.task input');
+        const ids = await boxes.evaluateAll(inputs => inputs.map(el => el.value));
+        assert.equal(new Set(ids).size,ids.length);
+        assert(ids.length <= (self ? 17 : 11));
+        const current = page.url();
+        const help = page.locator('#beds .guide');
+        await help.locator('summary').focus();
+        await page.keyboard.press('Enter');
+        assert.match(await help.innerText(),linen[id]);
+        assert.equal(page.url(),current);
+        assert.equal(await page.locator('progress').evaluate(el => el.value),0);
+        if (width === 390) {
+          await page.locator('.guide:not([open]) summary').evaluateAll(items => items.forEach(el => el.click()));
+          await page.locator('.guide img').evaluateAll(imgs => Promise.all(imgs.map(img => {
+            img.loading = 'eager';
+            return img.decode();
+          })));
+          await wide(page);
+          assert.doesNotMatch(await page.innerText('.list-body'), excluded);
+          await audit(page);
+        }
         assert.equal(await page.locator('.task input:checked').count(),0);
         await boxes.first().focus();
         await page.keyboard.press('Space');
@@ -61,6 +101,12 @@ async function test(browser) {
         assert.equal(await boxes.first().isChecked(),true);
         await page.click('[data-lang="' + (lang === 'is' ? 'en' : 'is') + '"]');
         assert.equal(await boxes.first().isChecked(),true);
+        await page.click('[data-lang="' + lang + '"]');
+        assert.deepEqual(await boxes.evaluateAll(inputs => inputs.map(el=>el.value)), ids);
+        await help.locator('summary').click();
+        await page.click('[data-lang="' + (lang === 'is' ? 'en' : 'is') + '"]');
+        assert.equal(await help.evaluate(el => el.open),true);
+        assert.match(await help.innerText(), linen[id]);
         await page.click('[data-lang="' + lang + '"]');
         await page.click('#expand');
         assert.equal(await page.locator('details[open]').count(),0);
@@ -110,6 +156,17 @@ async function test(browser) {
   await offline.waitForSelector('#equipment');
   await offline.click('[data-lang=is]');
   assert.match(await offline.innerText('#equipment'),/rof[a-z]*/);
+  for (const home of ['akureyri','husafell']) {
+    await offline.goto(url+'?eign='+home+'&thrif=booked');
+    await offline.waitForSelector('#equipment');
+    const pictures = offline.locator('#equipment .guide img');
+    assert.equal(await pictures.count(), home === 'husafell' ? 3 : 1);
+    for (const img of await pictures.all()) {
+      await img.locator('xpath=ancestor::details[1]').locator('summary').click();
+      await img.evaluate(el => el.decode());
+    }
+    assert.equal(await offline.locator('progress').evaluate(el => el.value),0);
+  }
   console.log(runs, 'checklist combinations passed, plus small screens, invalid URL, storage denial, expiry, keyboard, offline, axe WCAG A/AA and contact links.');
 }
 (async () => {

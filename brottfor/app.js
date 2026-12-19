@@ -11,7 +11,7 @@ const modes = {
 };
 let lang, slug, mode, home, installPrompt;
 const t = (is, en) => lang === 'en' ? en : is;
-const title = () => t('Gátlisti fyrir brottför', 'Departure checklist');
+const title = () => t('Gátlisti fyrir brottför eigenda', 'Departure checklist for owners');
 const url = (property, cleaning, language = lang) => {
   const params = new URLSearchParams();
   if (property) params.set('eign', property);
@@ -61,8 +61,8 @@ function photo(item) {
 }
 function selectHome() {
   return `<div class="intro"><h1 tabindex="-1">${title()}</h1>
-    <p>${t('Veldu eignina sem þú dvelur í til að sjá hvað þarf að gera áður en þú ferð.',
-           'Choose the home you’re staying in to see what to do before you leave.')}</p></div>
+    <p>${t('Veldu eign til að sjá gátlistann fyrir þig og fjölskylduna.',
+           'Choose a home to see the checklist for you and your family.')}</p></div>
     <div class="homes">${Object.entries(homes).map(([id, item]) =>
       `<a class="home" href="${url(id)}" data-page>
         ${photo(item)}
@@ -100,27 +100,46 @@ function selectMode() {
     </div>`;
 }
 
+function instructions(id, help) {
+  if (!help) return '';
+  const { title, paragraphs, photo, map } = help;
+  return `<details class="guide" id="guide-${id}">
+    <summary>${icon('book-open')}<span>${t(...title)}</span>${icon('chevron-down')}</summary>
+    <div class="guide-body">
+      <div>${paragraphs.map(pair => `<p>${t(...pair)}</p>`).join('')}
+        ${map ? `<a class="resource" href="${map}" target="_blank" rel="noopener">${icon('map-pin')}${t('Opna í Google Maps', 'Open in Google Maps')}</a>` : ''}
+      </div>
+      ${photo ? `<img loading="lazy" src="assets/${photo.image}" alt="${t(...photo.alt)}">` : ''}
+    </div>
+  </details>`;
+}
 function section(group, saved) {
-  const link = group.id === 'equipment' && home.guide
-    ? `<a class="resource" href="https://lp.heimkoma.app/${home.guide}/${t('is/', '')}#systems" target="_blank" rel="noopener">${icon('book-open')}${t('Sjá myndir í gestahandbók', 'See photos in the guest handbook')}</a>`
-    : group.id === 'waste' && home.map
-      ? `<a class="resource" href="${home.map}" target="_blank" rel="noopener">${icon('map-pin')}${t('Sjá gáma á korti', 'View containers on the map')}</a>` : '';
-  return `<details open id="${group.id}">
+  const [noteIs, noteEn, noteHelp] = group.note || [];
+  return `<details open class="group" id="${group.id}">
     <summary>${icon(group.icon)}<span>${t(...group.title)}</span><span class="counter"></span>${icon('chevron-down')}</summary>
-    ${group.tasks.map(([id, is, en]) => {
+    ${group.note ? `<div class="note">${icon('recycle')}<p>${t(noteIs, noteEn)}</p></div>
+      ${instructions(group.id + '-note', noteHelp)}` : ''}
+    ${group.tasks.map(([id, is, en, help]) => {
       const task = group.id + '.' + id;
-      return `<label class="task"><input type="checkbox" value="${task}" ${saved.has(task) ? 'checked' : ''}><span>${t(is, en)}</span></label>`;
+      return `<label class="task"><input type="checkbox" value="${task}" ${saved.has(task) ? 'checked' : ''}><span>${t(is, en)}</span></label>
+        ${instructions(group.id + '-' + id, help)}`;
     }).join('')}
-    ${link}</details>`;
+  </details>`;
 }
 function list() {
   const saved = loadProgress(currentKey());
+  const welcome = mode === 'booked'
+    ? t('Þótt þú hafir pantað þrif biðjum við þig að taka til það helsta, þurrka upp ef eitthvað helltist niður og skilja heimilið eftir snyrtilegt.',
+        'Even with cleaning booked, please tidy up, wipe up spills and leave the home in good order.')
+    : t('Sýnum meðeigendum okkar virðingu og skilum heimilinu hreinu. Ef allt var í góðu lagi við komu skaltu miða við að skila því eins.',
+        'Let’s leave the home clean and ready for the next owner. If all was well when you arrived, leave it as you found it.');
   return `${back(url(slug), t('Breyta þrifavali', 'Change cleaning option'))}
     <div class="list-top">
-      <div><h1 tabindex="-1">${home.name}</h1>
-      <p>${home.street} · ${t(...modes[mode])}</p></div>
+      <h1 tabindex="-1">${home.name}</h1>
+      <p>${home.street} · ${t(...modes[mode])}</p>
       <a href="#feedback" class="text-link">${icon('mail')}${t('Senda ábendingu', 'Send feedback')}</a>
     </div>
+    <p class="welcome">${welcome}</p>
     <div class="progress">
       <div class="row"><strong aria-live="polite" id="count"></strong>
         <button id="jump"></button>
@@ -129,7 +148,7 @@ function list() {
     </div>
     <div class="list-body">
       <div class="tools">
-        <p>${t('Merktu við hvert atriði þegar því er lokið eða ef það á ekki við.', 'Tick each item when done or if it doesn’t apply.')}</p>
+        <p>${t('Merktu við það sem er búið eða á ekki við.', 'Tick what’s done or doesn’t apply.')}</p>
         <button id="expand"></button>
       </div>
       ${checklist(home, mode).map(group => section(group, saved)).join('')}
@@ -142,6 +161,11 @@ function list() {
       <div class="tools end">
         <p id="storage"></p>
         <button id="reset">${icon('rotate-ccw')}${t('Byrja aftur', 'Start over')}</button>
+      </div>
+      <div class="closing">
+        <h2>${t('Við eigum þetta saman', 'We share this home')}</h2>
+        <p>${t('Það er gott að koma að hreinu heimili þar sem allt er á sínum stað. Takk fyrir að skila fallega af þér.',
+          'Let’s leave the home as we’d like to find it. Thank you for making the next family feel welcome.')}</p>
       </div>
     </div>`;
 }
@@ -179,7 +203,7 @@ function modal(heading, contents) {
 dialog.addEventListener('close', () => dialog.replaceChildren());
 
 function setExpandLabel() {
-  $('#expand').textContent = $('details[open]') ? t('Loka öllum', 'Collapse all') : t('Opna alla', 'Expand all');
+  $('#expand').textContent = $('.group[open]') ? t('Loka öllum', 'Collapse all') : t('Opna alla', 'Expand all');
 }
 function update() {
   const inputs = all('.task input');
@@ -191,7 +215,7 @@ function update() {
   $('#jump').textContent = done ? t('Sjá lokaskref', 'View finish') : t('Næsta atriði', 'Next item');
   $('#storage').textContent = storageNotice();
   $('#complete').hidden = !done;
-  for (const group of all('details')) {
+  for (const group of all('.group')) {
     const total = group.querySelectorAll('input').length;
     const checked = group.querySelectorAll('input:checked').length;
     group.querySelector('.counter').textContent = checked + '/' + total;
@@ -202,10 +226,11 @@ function wireList() {
   $('#confirm').hidden = $('#complete small').hidden = !endpoint;
   setExpandLabel();
   update();
-  for (const group of all('details')) group.ontoggle = setExpandLabel;
+  for (const group of all('.group')) group.ontoggle = setExpandLabel;
   $('#expand').onclick = () => {
-    const open = !$('details[open]');
-    for (const group of all('details')) group.open = open;
+    const open = !$('.group[open]');
+    if (!open) for (const help of all('.guide[open]')) help.open = false;
+    for (const group of all('.group')) group.open = open;
   };
   $('#jump').onclick = () => {
     const next = $('.task input:not(:checked)') || $('#complete');
@@ -261,10 +286,10 @@ function render(focus = false) {
 
 for (const button of all('[data-lang]')) button.onclick = () => {
   if (button.dataset.lang === lang) return;
-  const closed = all('details:not([open])').map(d => d.id);
+  const expanded = new Set(all('details[open]').map(d => d.id));
   history.replaceState(null, '', url(slug, mode, button.dataset.lang));
   render();
-  for (const id of closed) document.getElementById(id).open = false;
+  for (const section of all('details')) section.open = expanded.has(section.id);
 };
 document.addEventListener('click', event => {
   const link = event.target.closest('[data-page], .logo');

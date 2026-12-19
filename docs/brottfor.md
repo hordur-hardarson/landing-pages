@@ -1,6 +1,20 @@
 # Brottför eigenda
 
-Staða 18. desember 2026. Gátlistinn er tilbúinn til yfirferðar fyrir Húsafell, Akureyri og Reykjavík. Hann er óbirtur á lp.heimkoma.app. Tengingar við eigendasvæðið og sjálfvirka pósta bíða samþykkis. Ekki senda eigendum slóðirnar fyrr en viðkomandi eign er tilbúin og slóð hefur verið prófuð eftir birtingu.
+Staða 19. desember 2026. Styttir gátlistar fyrir Húsafell, Akureyri og Reykjavík eru í [lokaðri forskoðun](https://heimkoma-brottfor.musterid.chatgpt.site) og [drögum að breytingu #4](https://github.com/hordur-hardarson/landing-pages/pull/4). Síðan er óbirt á lp.heimkoma.app. Tengingar við eigendasvæðið og sjálfvirka pósta bíða samþykkis. Ekki senda eigendum slóðirnar fyrr en viðkomandi eign er tilbúin og slóð hefur verið prófuð eftir birtingu.
+
+## Viðmið við brottför eigenda
+
+| Eign | Pöntuð þrif | Sjálfsþrif |
+|---|---:|---:|
+| Húsafell | 10 | 16 |
+| Akureyri | 11 | 17 |
+| Reykjavík | 7 | 13 |
+
+- Eigendur taka til það helsta þótt þeir hafi pantað þrif. Þá er vel þegið að fara með ruslið og það telst ekki með í framvindunni. Við sjálfsþrif þarf að fara með ruslið.
+- Skilja má eftir mat sem aðrir geta nýtt og láta uppþvottavélina ljúka síðustu umferð eftir brottför. Ganga skal frá eigin líni og leigulíni eftir því sem við á.
+- Við sjálfsþrif er miðað við góða aðkomu. Brjóta skal saman sængur og ryksuga. Þurrka skal af og skúra eftir þörfum. Athuga skal ofn, ísskáp og frysti og þrífa ef þarf.
+- Fyrirmæli um aðalrofa í Húsafelli eiga ekki heima á eigendagátlistanum. Breytingarnar gilda eingöngu um eigendadvöl. Sjá Þ1 í skjali 02 og CH-20261219-BROTTFOR í skjali 04 í Master Sources.
+- Nánari leiðbeiningar opnast við atriðið. Myndir af rofum og festingu loks eru úr gestahandbókunum og vistast með síðunni fyrir notkun án nets. Kort af gámunum í Húsafelli opnast sérstaklega í Google Maps. Við breytingar á búnaði þarf að samræma skýringar og myndir í báðum útgáfum.
 
 ## Slóðir fyrir eigendur og fjölskyldur
 
@@ -61,4 +75,4 @@ node tests/brottfor.cjs
 node tests/confirmation.mjs
 ```
 
-Vafraprófið fer yfir 36 samsetningar á 390, 768 og 1440 punkta breidd, fleiri skjástærðir, lyklaborð, tungumál, vistun, fyrningu, vinnu án nets og aðgengi. Sendingarprófið notar gervigögn, les raunverulegt multipart-snið og myndir en stöðvar allan póst áður en hann fer á netið. Það prófar sex samsetningar sjálfstætt. Í rekstri er aðeins ein staðfesting á eign og dag í þessari tillögu.
+Vafraprófið fer yfir 36 samsetningar á 390, 768 og 1440 punkta breidd, fleiri skjástærðir, lyklaborð, tungumál, vistun, fyrningu, vinnu án nets og aðgengi. Það sannreynir einnig að leiðbeiningar hafi ekki áhrif á framvindu, réttur skilastaður líns birtist, myndir opnist án nets og að ruslið telji aðeins við sjálfsþrif. Sendingarprófið notar gervigögn, les raunverulegt multipart-snið og myndir en stöðvar allan póst áður en hann fer á netið. Það prófar sex samsetningar sjálfstætt. Í rekstri er aðeins ein staðfesting á eign og dag í þessari tillögu.

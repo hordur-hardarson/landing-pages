@@ -105,7 +105,13 @@ footer a:focus-visible {outline-color:var(--sky)}
 .option strong {display:block;margin-top:6px}
 .hint {align-items:flex-start;justify-content:flex-start;margin-top:4px}
 .list-top {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px}
+.list-top p {flex-basis:100%;order:1;margin-top:0}
+.list-top .text-link {font-size:.9375rem}
+@media(max-width:359px){.list-top p {order:0}}
 #content:has(.list-top) {max-width:800px;margin:auto}
+.welcome {margin:12px 0 4px;max-width:72ch}
+.closing {margin-top:32px;max-width:66ch}
+.closing h2 {font-size:1.375rem}
 .progress {position:sticky;top:0;z-index:1;background:var(--paper);padding:6px 0 16px}
 .progress button,.tools button {font-size:.9375rem;text-decoration:underline;text-underline-offset:4px;flex-shrink:0}
 .progress strong {font-size:1.08rem}
@@ -114,19 +120,34 @@ progress::-webkit-progress-bar {background:#d9e8f6}
 progress::-webkit-progress-value {background:var(--navy);border-radius:8px}
 progress::-moz-progress-bar {background:var(--navy);border-radius:8px}
 .tools {margin-bottom:18px;flex-wrap:wrap;gap:4px}
-.tools p {max-width:56ch}
+.tools p {max-width:56ch;flex:1 1 12rem}
 .tools.end {margin:20px 0 0}
-details {background:white;border:1px solid var(--line);border-radius:8px;margin:14px 0;scroll-margin-top:100px}
+.group {background:white;border:1px solid var(--line);border-radius:8px;margin:14px 0;scroll-margin-top:100px}
 summary {display:flex;align-items:center;gap:10px;padding:18px 14px;list-style:none;font-size:1.0625rem;font-weight:700;line-height:1.25}
 summary::-webkit-details-marker {display:none}
-details[open] summary .icon:last-child {transform:rotate(180deg)}
+details[open]>summary .icon:last-child {transform:rotate(180deg)}
 .counter {font-family:"DM Mono",ui-monospace,monospace;margin-left:auto;font-size:.9375rem;font-weight:400;color:var(--secondary)}
-.done summary {background:#e2eefa;border-radius:7px}
-.task {display:flex;gap:14px;align-items:flex-start;border-top:1px solid #e2e9ef;padding:16px 14px;cursor:pointer;scroll-margin-top:104px;font-weight:400}
+.done>summary {background:#e2eefa;border-radius:7px}
+.task,.note {display:flex;gap:14px;align-items:flex-start;border-top:1px solid #e2e9ef;padding:16px 14px;scroll-margin-top:104px;font-weight:400}
+.task {cursor:pointer}
+.note .icon {width:28px;margin-top:2px;color:var(--navy)}
 .task input {margin:0;width:28px;height:28px;flex:none;accent-color:var(--action);cursor:pointer;scroll-margin-top:110px}
 .task span {padding-top:2px}
 .task input:checked+span {color:var(--secondary);text-decoration:line-through;text-decoration-thickness:1px}
-.resource {padding:6px 14px;margin:0 0 10px}
+.task:has(+.guide),.note:has(+.guide) {padding-bottom:4px}
+.guide {padding:0 14px 8px 56px}
+.guide summary {gap:7px;min-height:44px;padding:6px 0;width:fit-content;font-size:.9375rem;font-weight:600}
+.guide summary .icon {width:18px;height:18px}
+.guide summary span {text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.guide-body {padding:8px 0 12px;display:grid;gap:14px;align-items:start;max-width:66ch}
+.guide-body img {display:block;width:100%;height:auto;max-height:360px;object-fit:contain;object-position:left top}
+/* As in the Akureyri handbook, frame the key switch below the filling instructions. */
+.guide-body img[src$="akureyri-switch.webp"] {aspect-ratio:1000/575;object-fit:cover;object-position:center bottom}
+.resource {margin-top:6px}
+@media(max-width:599px){
+  .guide-body {margin-left:-42px}
+  .guide-body img {object-position:center}
+}
 #complete {background:#e2eefa;padding:28px 20px;text-align:center;scroll-margin:100px}
 #complete>.icon {width:40px;height:40px;color:var(--navy);margin-bottom:10px}
 #complete button {margin:20px auto 8px}
@@ -167,8 +188,10 @@ form .primary {width:100%;margin-top:16px}
   .selected h1,.list-top h1 {font-size:2.25rem}
   .progress {padding:16px 0 20px}
   summary {font-size:1.25rem;padding:20px;gap:16px}
-  .task {padding:17px 20px;gap:18px;font-size:1.0625rem}
-  .resource {padding-inline:20px}
+  .task,.note {padding:17px 20px;gap:18px;font-size:1.0625rem}
+  .guide {padding-inline:66px 20px}
+  .guide-body:has(img) {grid-template-columns:1fr 44%;gap:24px;max-width:none}
+  .welcome {font-size:1.0625rem}
   .tools {flex-wrap:nowrap;gap:20px}
   #feedback {flex-direction:row;justify-content:space-between;align-items:center;gap:40px;margin-top:52px;padding-top:38px}
   .send {align-self:center;min-width:225px}
