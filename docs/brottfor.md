@@ -1,6 +1,8 @@
 # Brottför eigenda
 
-Staða 19. desember 2026. Styttir gátlistar fyrir Húsafell, Akureyri og Reykjavík eru í [lokaðri forskoðun](https://heimkoma-brottfor.musterid.chatgpt.site) og [drögum að breytingu #4](https://github.com/hordur-hardarson/landing-pages/pull/4). Síðan er óbirt á lp.heimkoma.app. Tengingar við eigendasvæðið og sjálfvirka pósta bíða samþykkis. Ekki senda eigendum slóðirnar fyrr en viðkomandi eign er tilbúin og slóð hefur verið prófuð eftir birtingu.
+[Gátlistinn](https://lp.heimkoma.app/brottfor/) var birtur 19. desember 2026 fyrir Húsafell, Akureyri og Reykjavík. Eigendur og fjölskyldur geta opnað hann án innskráningar. Síðan er merkt `noindex`. [Birting #4](https://github.com/hordur-hardarson/landing-pages/pull/4) fór í gegnum [GitHub Actions](https://github.com/hordur-hardarson/landing-pages/actions/runs/50483184711). Allar 36 samsetningar vafraprófsins stóðust á birtu síðunni.
+
+Á [eigendasvæðinu](https://innri.heimkoma.app/) er hlekkur við hverja tengda eign, undir „Um eignina“, við næstu eða yfirstandandi dvöl og í [Bókunum mínum](https://innri.heimkoma.app/#bokanir). „Brottför í dag“ heldur hlekknum sýnilegum út brottfarardaginn. Eigendur velja þrifaleið sjálfir. Birting gátlista opnar ekki fyrir bókanir í Reykjavík. Sjálfvirkir eigendapóstar og móttaka valfrjálsra staðfestinga bíða sérstakrar yfirferðar.
 
 ## Viðmið við brottför eigenda
 
@@ -27,7 +29,7 @@ Staða 19. desember 2026. Styttir gátlistar fyrir Húsafell, Akureyri og Reykja
 
 Hlekkur á eign opnar val á þrifaleið. Nota má `&thrif=booked` eða `&thrif=self` ef leiðin er staðfest. Engar persónuupplýsingar, bókunarnúmer eða kóðar fara í slóðina. Beiðni um þrif jafngildir ekki staðfestri pöntun. Hver fjölskyldumeðlimur sér eigin merkingar í sínum vafra.
 
-## Tillaga að kynningarpósti eftir birtingu
+## Tillaga að kynningarpósti
 
 **Efni** — Nýr gátlisti fyrir brottför
 
@@ -49,7 +51,7 @@ Heimkoma
 - Ný eign fær stöðugt auðkenni í `brottfor/checklists.js`, ljósmynd, viðtakanda, skilastað líns, sérbúnað, sorp og lokafrágang. Bæta mynd í `sw.js`, uppfæra próf og samþykkta viðtakendalista á bakenda. Halda verkefnaauðkennum stöðugum milli tungumála. Reykjavík notar merkta sýnimynd þar til ljósmynd er samþykkt.
 - Aðeins auðkenni merktra atriða og gildistími vistast í localStorage. Eftir 24 klst. án breytingar er framvindu hafnað og hún hreinsuð við næsta lestur. „Byrja aftur“ hreinsar eina leið. Engar mælingar. Pósthnappur opnar tölvupóstforrit með netfangi eignar og efnislínu. Notandinn sendir sjálfur.
 - Ljósmynd Húsafells er úr `luxury-villa/images/Hraunbrekkur-49.jpg`. Mynd Akureyrar og sýnimynd Reykjavíkur eru úr eignasafni Heimkomu. Merki og snjalltákn fylgja öðrum síðum Heimkomu. DM Sans, DM Mono og Lucide fylgja með leyfisskrám.
-- Fyrir samþykkta birtingu skal keyra prófin og ganga úr skugga um að handbókarbreytingin í Actions eigi enn við. Eftir sameiningu skal staðfesta `Deploy internal pages`, HTTP 200 fyrir grunnslóð og eignahlekki, noindex, nýja skyndiminnisútgáfu og óbreyttar handbækur og þrifasíðu. Engin ný skilgreining þarf að fara í deploy.yml.
+- Fyrir hverja birtingu skal keyra prófin og ganga úr skugga um að handbókarbreytingin í Actions eigi enn við. Eftir sameiningu skal staðfesta `Deploy internal pages`, HTTP 200 fyrir grunnslóð og eignahlekki, noindex, nýja skyndiminnisútgáfu og óbreyttar handbækur og þrifasíðu. Engin ný skilgreining þarf að fara í deploy.yml.
 
 ## Valfrjáls staðfesting
 

@@ -12,7 +12,7 @@ Static pages hosted at <https://lp.heimkoma.app>.
 | `gym/` | Bilingual workout guide | <https://lp.heimkoma.app/gym/> |
 | `passport/` | Travel mailing list | <https://lp.heimkoma.app/passport/> |
 | `luxury-villa/` | Property information | <https://lp.heimkoma.app/luxury-villa/> |
-| `brottfor/` | [Owner departure checklist](docs/brottfor.md) | Planned at `https://lp.heimkoma.app/brottfor/` on first approved merge |
+| `brottfor/` | [Owner departure checklist](docs/brottfor.md) | <https://lp.heimkoma.app/brottfor/> |
 
 ## Publishing
 
