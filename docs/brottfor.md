@@ -2,7 +2,7 @@
 
 [Gátlistinn](https://lp.heimkoma.app/brottfor/) var birtur 19. desember 2026 fyrir Húsafell, Akureyri og Reykjavík. Eigendur og fjölskyldur geta opnað hann án innskráningar. Síðan er merkt `noindex`. [Birting #4](https://github.com/hordur-hardarson/landing-pages/pull/4) fór í gegnum [GitHub Actions](https://github.com/hordur-hardarson/landing-pages/actions/runs/50483184711). Allar 36 samsetningar vafraprófsins stóðust á birtu síðunni.
 
-Á [eigendasvæðinu](https://innri.heimkoma.app/) er hlekkur við hverja tengda eign, undir „Um eignina“, við næstu eða yfirstandandi dvöl og í [Bókunum mínum](https://innri.heimkoma.app/#bokanir). „Brottför í dag“ heldur hlekknum sýnilegum út brottfarardaginn. Eigendur velja þrifaleið sjálfir. Birting gátlista opnar ekki fyrir bókanir í Reykjavík. Sjálfvirkir eigendapóstar og móttaka valfrjálsra staðfestinga bíða sérstakrar yfirferðar.
+Á [eigendasvæðinu](https://innri.heimkoma.app/) er hlekkur við hverja tengda eign, undir „Um eignina“, við næstu eða yfirstandandi dvöl og í [Bókunum mínum](https://innri.heimkoma.app/#bokanir). „Brottför í dag“ heldur hlekknum sýnilegum út brottfarardaginn. Eigendur velja þrifaleið sjálfir. Birting gátlista opnar ekki fyrir bókanir í Reykjavík. Móttaka valfrjálsra staðfestinga á frágangi bíður sérstakrar yfirferðar.
 
 ## Viðmið við brottför eigenda
 
@@ -28,6 +28,12 @@
 | Laugavegur 170 | [Reykjavík](https://lp.heimkoma.app/brottfor/?eign=reykjavik) | [Reykjavík](https://lp.heimkoma.app/brottfor/?eign=reykjavik&lang=en) |
 
 Hlekkur á eign opnar val á þrifaleið. Nota má `&thrif=booked` eða `&thrif=self` ef leiðin er staðfest. Engar persónuupplýsingar, bókunarnúmer eða kóðar fara í slóðina. Beiðni um þrif jafngildir ekki staðfestri pöntun. Hver fjölskyldumeðlimur sér eigin merkingar í sínum vafra.
+
+## Sjálfvirkir eigendapóstar
+
+[Innri vefur og póstsniðmát](https://github.com/hordur-hardarson/hk-dashboard/pull/59) nota sömu eignasértæku slóðirnar. Í Húsafelli og á Akureyri fylgir gátlistinn staðfestingu nýrrar eigendabókunar, komuáminningu fimm dögum fyrir komu kl. 10 og póstinum daginn fyrir brottför kl. 17. Reykjavík er tengd á eigendasvæðinu og hefur enga virka póströð.
+
+Við stuttan fyrirvara fylgja komuupplýsingar staðfestingunni. Fyrir eina nótt fylgja brottfararleiðbeiningar komuupplýsingunum. Hver póstur inniheldur einn gátlistahlekk án þrifavals. Handbókin hefur eigin hlekk. Við breytingu á slóð þarf að uppfæra eigendasvæði og póstsniðmát saman. Sjá [verk #56](https://github.com/hordur-hardarson/hk-dashboard/issues/56).
 
 ## Tillaga að kynningarpósti
 
@@ -57,7 +63,7 @@ Heimkoma
 
 Staðfesting er óvirk í útgáfu fyrir lp.heimkoma.app þar til sérstök móttaka er tilbúin. Í lokaðri forskoðun er `endpoint` sett á `'preview'`. Þá er hægt að prófa athugasemdir, myndaval og myndvinnslu án sendingar. Í raunútgáfu má aldrei sýna móttökukvittun úr forskoðunarham.
 
-`integrations/brottfor.mjs` er prófuð tillaga að aðskilinni Netlify Function fyrir innri vefinn. Hún er utan birtingarmöppu. Engin WordPress-tenging. Ekki afrita hana inn í `brottfor/`. Engar breytingar hafa verið gerðar á póstsendingum eða leyndarmálum innri vefsins.
+`integrations/brottfor.mjs` er prófuð tillaga að aðskilinni Netlify Function fyrir innri vefinn. Hún er utan birtingarmöppu. Engin WordPress-tenging. Ekki afrita hana inn í `brottfor/`. Sjálfvirkir eigendapóstar innihalda opna eignarhlekkinn án kóða eða heimildar til innsendingar.
 
 1. Yfirfara aðgang og varðveislu pósts og mynda í pósthólfi og Trello. Nota aðeins eignanetfang viðkomandi eignar. Engin viðbótarafrit. Tenging og heimildir bíða yfirferðar innri vefsins.
 2. Tillagan gerir ráð fyrir einum 12 stafa staðfestingarkóða fyrir hverja eign á brottfarardegi samkvæmt íslenskum tíma. Kóðinn er eingöngu fyrir valfrjálsa sendingu. Kalla á `departureCode` á þjóni fyrir staðfesta dvöl í áminningu, aldrei í vafra. Ákveða fyrir virkjun hvort binda skuli kóða við einstaka bókun með afturköllun. Núverandi tillaga gerir ráð fyrir einni staðfestingu á dag fyrir eign og getur ekki afturkallað útsendan kóða við afbókun.
