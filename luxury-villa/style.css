@@ -43,7 +43,8 @@ p {font-size:clamp(1.045rem,1.27vw,1.22rem); text-wrap:pretty}
 .scenes,.scenes img,.scenes:after {position:absolute; inset:0; height:100%; width:100%}
 .scenes {z-index:-1}
 .scenes img {object-position:left center}
-.scenes:after {content:""; background:linear-gradient(90deg,rgba(9,29,47,.81),rgba(9,29,47,.60) 40%,transparent 80%),linear-gradient(180deg,rgba(9,29,47,.55),transparent 35%,transparent 60%,rgba(9,29,47,.72))}
+/* Keep the shade behind the full line of introductory text on tablets. */
+.scenes:after {content:""; background:linear-gradient(90deg,rgba(9,29,47,.81),rgba(9,29,47,.66) clamp(49%,8% + 30rem,73%),transparent 94%),linear-gradient(180deg,rgba(9,29,47,.55),transparent 35%,transparent 60%,rgba(9,29,47,.72))}
 header,nav,.views,.place,.actions,.controls,footer .wrap,.direct {display:flex; align-items:center}
 header,.views {justify-content:space-between}
 header {min-height:96px; border-bottom:1px solid #ffffff60; gap:clamp(24px,4vw,70px)}
