@@ -55,9 +55,10 @@ nav {gap:clamp(22px,3vw,52px);margin-left:auto}
 nav a {text-decoration:none; padding-block:12px}
 nav a:hover {text-decoration:underline; text-underline-offset:6px}
 .compact {font-size:1rem; min-height:48px; padding:10px 22px; border-color:#ffffff70}
-.headline {margin-block:auto; padding-block:70px}
+.headline {margin-block:auto; padding-block:clamp(32px,5vh,70px)}
 .hero .eyebrow,.ownership :is(h2,h3,.eyebrow) {color:white}
 .lead {margin:26px 0 32px; max-width:27em; font-size:clamp(1.1rem,1.52vw,1.38rem); font-weight:400; line-height:1.48}
+.lead span {display:block; margin-top:.7em}
 .actions {gap:14px 30px; flex-wrap:wrap}
 .actions .button {border-color:#ffffff70}
 .actions .plain {font-size:1.06rem}
@@ -152,9 +153,9 @@ body:has(dialog[open]) {overflow:hidden}
 @media(max-width:740px){
   header {min-height:78px}
   .hero {min-height:max(640px,100svh)}
-  .scenes:after {background:linear-gradient(180deg,#0c284468 0%,#0c284440 20%,#0c2844b8 44%,#091d31cf 100%)}
+  .scenes:after {background:linear-gradient(180deg,#0c28448c 0%,#0c284458 14%,#0c2844ad 31%,#091d31cf 100%)}
   .scenes img {object-position:36% 50%}
-  .headline {padding-block:60px 44px; margin-bottom:0}
+  .headline {padding-block:38px 28px; margin-bottom:0}
   h1 {font-size:clamp(3.1rem,13.9vw,5rem)}
   .lead {margin:20px 0 24px}
   .actions {gap:8px 22px}
@@ -179,6 +180,15 @@ body:has(dialog[open]) {overflow:hidden}
   .eyebrow {font-size:.76rem;gap:10px}
   .eyebrow:before {width:28px}
   form {padding:24px 20px}
+}
+@media(max-width:740px) and (max-height:780px), (max-width:360px){
+  .scenes:after {background:linear-gradient(180deg,#0c284497,#0c2844ad 15%,#091d31cf)}
+}
+@media(max-width:560px) and (max-height:740px){
+  .headline {padding-block:20px 14px}
+  .hero .eyebrow {margin-bottom:12px}
+  .lead {font-size:1rem; margin-block:16px; line-height:1.4}
+  .actions .button {font-size:1rem; padding-inline:16px}
 }
 @media(prefers-reduced-motion:no-preference){
   .button,.controls button,.choices button {transition:color .18s, background-color .18s}

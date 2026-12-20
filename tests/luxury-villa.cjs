@@ -32,6 +32,18 @@ async function test(browser, width, height, reducedMotion) {
   await fits();
   await p.keyboard.press('Tab');
   assert.equal(await p.evaluate(() => document.activeElement.hash), '#main');
+  const intro = await p.innerText('.headline');
+  assert.match(intro, /one, two or three homes/);
+  assert.match(intro, /We take care of everything/);
+  assert.doesNotMatch(intro, /\d+%/);
+  assert.doesNotMatch(await p.innerText('main'), /in development|we.re developing|planned flexible model|proposed options/i);
+  const contact = p.locator('.actions a[href="#cta"]');
+  const bounds = await contact.boundingBox();
+  assert(bounds.y + bounds.height <= height, 'Primary contact action is above the fold');
+  await contact.click();
+  assert.equal(new URL(p.url()).hash, '#cta');
+  await p.locator('.actions a[href="#locations"]').click();
+  assert.equal(new URL(p.url()).hash, '#locations');
   for (const place of ['Húsafell','Akureyri','Reykjavík']) {
     await p.getByRole('button',{name:'Next view'}).click();
     assert.equal(await p.textContent('#place'), place);
@@ -56,7 +68,7 @@ async function test(browser, width, height, reducedMotion) {
     await fits();
   }
   const service = p.locator('#buying-from-abroad');
-  await p.locator('.actions a[href="#buying-from-abroad"]').click();
+  await p.locator('.lead a[href="#buying-from-abroad"]').click();
   assert.equal(new URL(p.url()).hash, '#buying-from-abroad');
   assert.equal(await service.locator('ol li').count(), 4);
   const regions = service.locator('summary');

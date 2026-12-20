@@ -11,7 +11,7 @@ web
 - **Guest handbooks (`s1h1gb/`, `s1h2gb/`):** co-owner families staying during their allotted weeks, and paying renters staying during weeks a co-owner has not used. Both read the same handbook for a given property.
 - **Owner departures (`brottfor/`):** owners and family members selecting a home, choosing booked or self-cleaning and ticking tasks on a phone. Icelandic first, English available, no sign-in. Optional transmission is separate from reading or completing a list.
 - **Cleaning checklist (`thrif/`):** Heimkoma's cleaning/inspection staff, filling in a turnover report on a phone between stays. Icelandic-speaking, access-code gated.
-- **Shared ownership (`luxury-villa/`):** international visitors considering an Icelandic home. Explain the homes, use and costs in English and invite questions. International services and flexible combinations are in development.
+- **Shared ownership (`luxury-villa/`):** Heimkoma welcomes international buyers. Lead with the choice of homes, local support throughout the purchase and ongoing management. Invite visitors to discuss their options.
 - **Passport:** an archived travel newsletter concept. Keep it offline unless explicitly relaunched.
 
 ## Product Purpose
@@ -47,7 +47,7 @@ Customers acquire genuine, registered-title ownership interests in real property
 ## Evidence on Hand
 
 - Húsafell property (guest handbook `s1h1gb/`, photographed as "Hraunbrekkur") and an Akureyri property (`s1h2gb/`) are real, currently operating.
-- The English page illustrates 12% / six weeks for a single home. Under the planned flexible model, an owner choosing more than one home can mix 8% / four weeks and 12% / six weeks per property. Availability, eligibility, fees and contractual terms need confirmation.
+- The English page presents one, two or three homes in Reykjavík, Húsafell and Akureyri. Keep percentages in the comparison. One home means 12% / six weeks. Across multiple homes buyers can mix 8% / four weeks and 12% / six weeks per property. Confirm availability, eligibility, costs and terms individually.
 - Keep a single English buyer page. The former `own_in_iceland/` address is a redirect only.
 - Live master sources exist in Google Drive and supersede any static copy in this repo or in older uploaded documents:
   - Master legal folder — `https://drive.google.com/drive/folders/1cIE0KsdehQi1ewtsUazdCy5TPaZIeTeB`
