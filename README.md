@@ -10,8 +10,7 @@ Static pages hosted at <https://lp.heimkoma.app>.
 | s1h2gb/is/ | Akureyri guest handbook — Icelandic | <https://lp.heimkoma.app/s1h2gb/is/> |
 | `thrif/` | Cleaning checklist and inspection | <https://lp.heimkoma.app/thrif/> |
 | `gym/` | Bilingual workout guide | <https://lp.heimkoma.app/gym/> |
-| `passport/` | Travel mailing list | <https://lp.heimkoma.app/passport/> |
-| `luxury-villa/` | Property information | <https://lp.heimkoma.app/luxury-villa/> |
+| `luxury-villa/` | Shared ownership for international buyers | <https://lp.heimkoma.app/luxury-villa/> |
 | `brottfor/` | [Owner departure checklist](docs/brottfor.md) | <https://lp.heimkoma.app/brottfor/> |
 
 ## Publishing
@@ -21,6 +20,12 @@ Static pages hosted at <https://lp.heimkoma.app>.
 The workflow applies `.github/handbook-amenities.patch`, discovers **every non-hidden top-level directory with an index.html**, versions service workers, then rsyncs each directory with deletion enabled. It excludes DEPLOY.txt, .DS_Store and README.md. Everything else inside a page directory can become public. Keep tests, integration code and internal material outside these directories. No additional directory list or per-page deploy key is needed.
 
 Check the workflow and the actual page after publication. Revert a bad content change on main to republish the previous content. Removing an entire folder stops updates to it and does not delete its server copy. Arrange separate removal if retiring a page.
+
+## International enquiries and retired URLs
+
+The standalone English landing page is `luxury-villa/`. The general enquiry uses the same contact form as the English home page. The page makes no tracking requests. Test with mocked requests only. Run `node tests/luxury-villa.cjs` with Chrome, playwright-core and axe-core against the server on port 8931.
+
+After publishing the live pages, the workflow synchronizes only the routing rules from `.github/retired/` into the two retired directories, deleting the previous copies. The former `own_in_iceland/` URL redirects permanently to the English page, retaining campaign parameters. The `passport/` concept is offline (410). Never put working files or archives in these folders. Before restoring either page, remove its corresponding retirement checks and publish step in the same change.
 
 ## Owner departure
 

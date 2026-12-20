@@ -11,8 +11,8 @@ web
 - **Guest handbooks (`s1h1gb/`, `s1h2gb/`):** co-owner families staying during their allotted weeks, and paying renters staying during weeks a co-owner has not used. Both read the same handbook for a given property.
 - **Owner departures (`brottfor/`):** owners and family members selecting a home, choosing booked or self-cleaning and ticking tasks on a phone. Icelandic first, English available, no sign-in. Optional transmission is separate from reading or completing a list.
 - **Cleaning checklist (`thrif/`):** Heimkoma's cleaning/inspection staff, filling in a turnover report on a phone between stays. Icelandic-speaking, access-code gated.
-- **Villa marketing (`luxury-villa/`, active draft):** prospective buyers evaluating entry into shared ownership. The draft uses the former one- and three-property descriptions.
-- **Passport (`passport/`, active draft):** travelers to Iceland — both prior guests and new prospects — joining a free email list for travel inspiration and early access to new Heimkoma homes.
+- **Shared ownership (`luxury-villa/`):** international visitors considering an Icelandic home. Explain the homes, use and costs in English and invite questions. International services and flexible combinations are in development.
+- **Passport:** an archived travel newsletter concept. Keep it offline unless explicitly relaunched.
 
 ## Product Purpose
 
@@ -47,8 +47,8 @@ Customers acquire genuine, registered-title ownership interests in real property
 ## Evidence on Hand
 
 - Húsafell property (guest handbook `s1h1gb/`, photographed as "Hraunbrekkur") and an Akureyri property (`s1h2gb/`) are real, currently operating.
-- `luxury-villa/` describes the older one- and three-property options using real Húsafell/Hraunbrekkur photography, but its stated pricing (€120K single-property entry / €250K three-property entry) and rental-income framing ("up to 100% of days") are unverified draft copy — check the live landing-page index / product material before treating as current fact.
-- `passport/` is a free, no-fee email list (travel inspiration + early access to new homes), not a points or loyalty program.
+- The English page illustrates 12% / six weeks for a single home. Under the planned flexible model, an owner choosing more than one home can mix 8% / four weeks and 12% / six weeks per property. Availability, eligibility, fees and contractual terms need confirmation.
+- Keep a single English buyer page. The former `own_in_iceland/` address is a redirect only.
 - Live master sources exist in Google Drive and supersede any static copy in this repo or in older uploaded documents:
   - Master legal folder — `https://drive.google.com/drive/folders/1cIE0KsdehQi1ewtsUazdCy5TPaZIeTeB`
   - Master brand instruction folder — `https://drive.google.com/open?id=1HmfqTA63Glx4rzW2QMHDXZwoygZdxHNA`

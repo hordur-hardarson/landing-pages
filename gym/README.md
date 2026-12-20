@@ -2,7 +2,7 @@
 
 The complete bilingual (Icelandic/English) workout page, imported from the approved Sites version on 10 October 2026.
 
-- Current live page: https://heimkoma-gym.musterid.chatgpt.site/
+- Current live page: https://lp.heimkoma.app/gym/
 - Entry point: `index.html`; English can be selected with `?lang=en`.
 - Static HTML, CSS and JavaScript; no build step or backend required.
 - `assets/` contains the Heimkoma logo, property gym photo and all ten exercise demonstration images.
@@ -13,4 +13,4 @@ The complete bilingual (Icelandic/English) workout page, imported from the appro
 
 ## Deployment
 
-This folder is committed to GitHub but is **not** currently included in the repository's server deployment workflow. The existing Sites page remains live. To serve it at `https://lp.heimkoma.app/gym/`, provision a separate directory-restricted deployment key and add a dedicated publish step, following the repository's established deployment policy. Do not reuse a handbook or cleaning-page key.
+The normal LP workflow publishes this page from `main`. The separate Sites copy was retired on 20 December 2026.
