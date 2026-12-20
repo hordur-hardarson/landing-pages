@@ -55,7 +55,24 @@ async function test(browser, width, height, reducedMotion) {
     assert.equal(await p.textContent('#total'), days.reduce((a,b)=>a+b)/7 + ' weeks a year');
     await fits();
   }
-  for (const s of await p.locator('summary').all()) await s.click();
+  const service = p.locator('#buying-from-abroad');
+  await p.locator('.actions a[href="#buying-from-abroad"]').click();
+  assert.equal(new URL(p.url()).hash, '#buying-from-abroad');
+  assert.equal(await service.locator('ol li').count(), 4);
+  const regions = service.locator('summary');
+  assert.deepEqual(await regions.allTextContents(), ['United States','United Kingdom','European Union']);
+  for (const region of await regions.all()) {
+    await region.focus();
+    await p.keyboard.press('Enter');
+    const answer = region.locator('~ p');
+    assert(await answer.isVisible());
+    await fits();
+    await region.click();
+    assert(await answer.isHidden());
+  }
+  await service.locator('a[href="#cta"]').click();
+  assert.equal(new URL(p.url()).hash, '#cta');
+  for (const s of await p.locator('#questions summary').all()) await s.click();
   await fits();
   await p.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
   const issues = await p.evaluate(async () => (await axe.run({runOnly:['wcag2a','wcag2aa','wcag21a','wcag21aa']})).violations.map(v=>[v.id,v.nodes.map(n=>n.target)]));
@@ -88,6 +105,9 @@ async function test(browser, width, height, reducedMotion) {
       await test(browser,...size);
     const page = await browser.newPage({javaScriptEnabled:false});
     await page.goto(address);
+    await page.locator('nav a[href="#buying-from-abroad"]').click();
+    await page.locator('.countries summary').first().click();
+    assert(await page.locator('.countries details[open] p').isVisible());
     assert.equal(await page.locator('form').isVisible(),false);
     assert(await page.locator('a[href^="mailto:"]').isVisible());
     assert(await page.locator('a[href^="tel:"]').isVisible());
