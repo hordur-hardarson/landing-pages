@@ -47,6 +47,8 @@ p {font-size:clamp(1.045rem,1.27vw,1.22rem); text-wrap:pretty}
 header,nav,.views,.place,.actions,.controls,footer .wrap,.direct {display:flex; align-items:center}
 header,.views {justify-content:space-between}
 header {min-height:96px; border-bottom:1px solid #ffffff60; gap:clamp(24px,4vw,70px)}
+header a:first-child {display:flex; align-items:center; min-height:46px}
+header a:first-child:hover,footer a:first-child:hover {opacity:.85}
 header img,footer img {object-fit:contain; height:auto}
 nav {gap:clamp(22px,3vw,52px);margin-left:auto}
 nav a {text-decoration:none; padding-block:12px}
@@ -133,9 +135,11 @@ body:has(dialog[open]) {overflow:hidden}
   .questions img {height:100%; min-height:0; aspect-ratio:1/1.7}
   .names {grid-template-columns:1fr; gap:0}
 }
+@media(max-width:815px){
+  nav {display:none}
+}
 @media(max-width:740px){
   header {min-height:78px}
-  nav {display:none}
   .hero {min-height:max(640px,100svh)}
   .scenes:after {background:linear-gradient(180deg,#0c284468 0%,#0c284440 20%,#0c2844b8 44%,#091d31cf 100%)}
   .scenes img {object-position:36% 50%}
@@ -164,7 +168,6 @@ body:has(dialog[open]) {overflow:hidden}
   form {padding:24px 20px}
 }
 @media(prefers-reduced-motion:no-preference){
-  html {scroll-behavior:smooth}
   .button,.controls button,.choices button {transition:color .18s, background-color .18s}
   .scenes img {animation:reveal .45s ease-out}
   @keyframes reveal {from {opacity:.35} to {opacity:1}}
