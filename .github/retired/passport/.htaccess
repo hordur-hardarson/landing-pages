@@ -1,0 +1,4 @@
+# The concept and all associated files are offline.
+ErrorDocument 410 "This page is no longer available."
+RewriteEngine On
+RewriteRule ^ - [G,L]

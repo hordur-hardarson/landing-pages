@@ -34,6 +34,12 @@ jobs:
       - name: List the pages to publish
         id: pages
         run: |
+          for retired in passport own_in_iceland; do
+            if [ -e "$retired" ] || [ ! -s ".github/retired/$retired/.htaccess" ]; then
+              echo "::error::Check the retirement rule for $retired"
+              exit 1
+            fi
+          done
           pages=""
           for dir in */; do
             page="${dir%/}"
@@ -75,14 +81,34 @@ jobs:
       # plain folder name under /lp/ and refuses anything else: no traversal, no
       # nested paths, no reading back. It cannot reach the main site, WordPress,
       # the uploaded media or the cleaning-form backend.
-      - name: Publish each page
+      - name: Publish pages and replace retired copies with routing rules
         run: |
-          for page in ${{ steps.pages.outputs.list }}; do
-            echo "--- $page"
+          publish_folder() {
+            echo "--- $2"
             rsync -rltvz --delete --delete-excluded --chmod=D755,F644 \
               --exclude 'DEPLOY.txt' --exclude '.DS_Store' --exclude 'README.md' \
               -e "ssh -i ~/.ssh/lp_key -p 65002 -o UserKnownHostsFile=~/.ssh/known_hosts -o StrictHostKeyChecking=yes" \
-              "$page/" "u861019222@82.180.175.89:$page"
+              "$1/" "u861019222@82.180.175.89:$2"
+          }
+          for page in ${{ steps.pages.outputs.list }}; do
+            publish_folder "$page" "$page"
+          done
+          # Removing a local folder alone leaves its previous server copy live.
+          publish_folder .github/retired/passport passport
+          publish_folder .github/retired/own_in_iceland own_in_iceland
+
+      - name: Verify retired URLs
+        run: |
+          base=https://lp.heimkoma.app
+          for path in passport/ passport/index.html passport/images/image1.jpg; do
+            code=$(curl -sS -o /dev/null -w '%{http_code}' "$base/$path")
+            echo "$path -> $code"
+            [[ "$code" == 410 || "$code" == 404 ]]
+          done
+          for path in own_in_iceland/ own_in_iceland/index.html; do
+            result=$(curl -sS -o /dev/null -w '%{http_code} %{redirect_url}' "$base/$path")
+            echo "$path -> $result"
+            [[ "$result" == "301 $base/luxury-villa/" ]]
           done
 
       - name: Confirm the pages are serving

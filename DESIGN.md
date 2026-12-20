@@ -140,7 +140,7 @@ Sharp, restrained geometry: **8px corner radius** on buttons (the only confirmed
 
 ### Don't:
 - **Don't** use `#1C3A5C` navy or `#C49A3A` gold anywhere — this pairing (currently live in `s1h1gb/`, `s1h2gb/`, and `thrif/`) is drift from the authoritative `#1F3D59` / `#FDB400` / `#113968` palette, not an alternate expression of it.
-- **Don't** use Cormorant Garamond, Playfair Display, or Inter — none are part of the brand system. DM Sans, DM Serif Display, and DM Sans Mono are the only approved families. (Cormorant Garamond is currently live in `luxury-villa/` and `passport/`; Playfair Display + Inter in `s1h1gb/` and `s1h2gb/`.)
+- **Don't** use Cormorant Garamond, Playfair Display, or Inter — none are part of the brand system. DM Sans, DM Serif Display, and DM Sans Mono are the only approved families. (The legacy handbooks still use Playfair Display and Inter.)
 - **Don't** set DM Serif Display as a page's primary/top-level heading font, as `thrif/` currently does — it is a secondary accent voice only, never the main driver.
 - **Don't** fill a primary button with Gold — Gold is accent-only; primary buttons are Navy Action with Off-white text.
 - **Don't** rotate, recolor, outline, distort, or redraw the Heimkoma logotype.

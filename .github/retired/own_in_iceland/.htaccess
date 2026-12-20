@@ -1,0 +1,4 @@
+# Keep existing campaign links useful without a second copy of the landing page.
+RewriteEngine On
+RewriteRule ^(index\.html)?$ https://lp.heimkoma.app/luxury-villa/ [R=301,L]
+RewriteRule ^ - [G,L]
